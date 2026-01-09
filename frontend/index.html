@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered cricket injury prevention system using biomechanical analysis">
+    <meta name="theme-color" content="#10B981">
+    <title>Cricket Injury Prevention | AI Biomechanical Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <div class="app-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar glass">
+            <div class="nav-brand">
+                <div class="logo-icon pulse">
+                    <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="url(#gradient1)" stroke-width="3"/>
+                        <path d="M12 20C12 15.5817 15.5817 12 20 12" stroke="url(#gradient1)" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="20" cy="20" r="4" fill="url(#gradient1)"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10B981"/>
+                                <stop offset="100%" style="stop-color:#3B82F6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="brand-text">CricketGuard<span class="brand-ai">AI</span></span>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-content">
+                <div class="hero-badge glass">
+                    <span class="badge-dot"></span>
+                    AI-Powered Analysis
+                </div>
+                <h1 class="hero-title">
+                    Prevent Cricket Injuries with
+                    <span class="gradient-text">Smart Biomechanics</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Real-time pose detection and injury risk assessment for cricketers.
+                    Analyze bowling and batting techniques to prevent common sports injuries.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">6+</span>
+                        <span class="stat-label">Joint Points</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-value">Real-time</span>
+                        <span class="stat-label">Detection</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-value">AI</span>
+                        <span class="stat-label">Risk Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mode Selection Tabs -->
+        <section class="mode-section">
+            <div class="mode-tabs glass">
+                <button class="mode-tab active" data-mode="upload" onclick="switchMode('upload')" role="tab" aria-selected="true">
+                    <div class="tab-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17,8 12,3 7,8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="tab-content">
+                        <span class="tab-title">Upload Image</span>
+                        <span class="tab-desc">Analyze static posture</span>
+                    </div>
+                </button>
+                <button class="mode-tab" data-mode="live" onclick="switchMode('live')" role="tab" aria-selected="false">
+                    <div class="tab-icon live-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 7l-7 5 7 5V7z"/>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                        </svg>
+                        <span class="live-dot"></span>
+                    </div>
+                    <div class="tab-content">
+                        <span class="tab-title">Live Camera</span>
+                        <span class="tab-desc">Real-time detection</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Upload Mode -->
+            <div id="upload-mode" class="mode-content active" role="tabpanel">
+                <div class="upload-container">
+                    <div class="upload-card glass">
+                        <div class="upload-area" id="dropZone" role="button" tabindex="0" aria-label="Drop zone for image upload">
+                            <input type="file" id="imageInput" accept="image/*" hidden aria-hidden="true">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <div class="upload-icon-wrapper">
+                                    <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17,8 12,3 7,8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    <div class="upload-ripple"></div>
+                                </div>
+                                <h3 class="upload-title">Drop your image here</h3>
+                                <p class="upload-subtitle">or click to browse files</p>
+                                <div class="file-types-badge">
+                                    <span>PNG</span>
+                                    <span>JPG</span>
+                                    <span>JPEG</span>
+                                    <span>WEBP</span>
+                                </div>
+                            </div>
+                            <div class="preview-container" id="previewContainer" style="display: none;">
+                                <img id="previewImage" class="preview-image" alt="Preview of uploaded image">
+                                <button class="remove-image-btn" onclick="removeImage(event)" aria-label="Remove image">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <button id="analyzeBtn" class="analyze-btn" disabled onclick="analyzeImage()">
+                            <span class="btn-content">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                                <span class="btn-text">Analyze Posture</span>
+                            </span>
+                            <span class="btn-loader" style="display: none;">
+                                <div class="loader-spinner"></div>
+                                <span>Analyzing...</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="uploadResults" style="display: none;">
+                    <div class="results-header">
+                        <h2 class="results-title">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22,4 12,14.01 9,11.01"/>
+                            </svg>
+                            Analysis Complete
+                        </h2>
+                    </div>
+
+                    <div class="results-grid">
+                        <!-- Risk Level Card -->
+                        <div class="result-card risk-card glass" id="riskCard">
+                            <div class="card-header">
+                                <h3>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                        <line x1="12" y1="9" x2="12" y2="13"/>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                    </svg>
+                                    Injury Risk Level
+                                </h3>
+                            </div>
+                            <div class="risk-display">
+                                <div id="riskLevel" class="risk-badge"></div>
+                                <div class="risk-meter">
+                                    <div class="meter-track">
+                                        <div class="meter-fill" id="riskMeter"></div>
+                                    </div>
+                                    <div class="meter-labels">
+                                        <span>Low</span>
+                                        <span>Medium</span>
+                                        <span>High</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul id="riskDetails" class="risk-details"></ul>
+                        </div>
+
+                        <!-- Detected Pose Card -->
+                        <div class="result-card pose-card glass">
+                            <div class="card-header">
+                                <h3>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="5" r="3"/>
+                                        <path d="M12 8v8"/>
+                                        <path d="M8 14l4 4 4-4"/>
+                                        <path d="M6 11h4"/>
+                                        <path d="M14 11h4"/>
+                                    </svg>
+                                    Detected Pose
+                                </h3>
+                            </div>
+                            <div class="pose-image-container">
+                                <img id="annotatedImage" class="annotated-image" alt="Annotated pose with skeleton overlay">
+                            </div>
+                        </div>
+
+                        <!-- Joint Angles Card -->
+                        <div class="result-card angles-card glass">
+                            <div class="card-header">
+                                <h3>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 6v6l4 2"/>
+                                    </svg>
+                                    Joint Angles
+                                </h3>
+                            </div>
+                            <div id="anglesGrid" class="angles-grid"></div>
+                        </div>
+
+                        <!-- Cricket Alerts Card -->
+                        <div class="result-card alerts-card glass">
+                            <div class="card-header">
+                                <h3>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="12" y1="8" x2="12" y2="12"/>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                    </svg>
+                                    Cricket-Specific Alerts
+                                </h3>
+                            </div>
+                            <ul id="cricketAlerts" class="alerts-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Mode -->
+            <div id="live-mode" class="mode-content" role="tabpanel">
+                <div class="live-container">
+                    <div class="live-feed-card glass">
+                        <div class="video-wrapper">
+                            <div class="video-container" id="videoContainer">
+                                <img id="liveVideo" class="live-video" style="display: none;" alt="Live webcam feed with pose detection">
+                                <div id="videoPlaceholder" class="video-placeholder">
+                                    <div class="placeholder-content">
+                                        <div class="camera-icon-wrapper">
+                                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                <path d="M23 7l-7 5 7 5V7z"/>
+                                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                                            </svg>
+                                        </div>
+                                        <h3>Live Pose Detection</h3>
+                                        <p>Start your camera to begin real-time biomechanical analysis</p>
+                                    </div>
+                                </div>
+                                <div class="video-overlay" id="videoOverlay" style="display: none;">
+                                    <div class="recording-indicator">
+                                        <span class="rec-dot"></span>
+                                        <span>LIVE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="live-controls">
+                            <button id="startCameraBtn" class="control-btn start-btn" onclick="startCamera()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21"/>
+                                </svg>
+                                <span>Start Camera</span>
+                            </button>
+                            <button id="stopCameraBtn" class="control-btn stop-btn" onclick="stopCamera()" disabled>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                                </svg>
+                                <span>Stop Camera</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="live-sidebar">
+                        <div class="info-card glass" id="how-it-works">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                            </div>
+                            <h3>How It Works</h3>
+                            <ul class="checklist">
+                                <li>
+                                    <span class="check-icon"></span>
+                                    Stand 2-3 meters from camera
+                                </li>
+                                <li>
+                                    <span class="check-icon"></span>
+                                    Ensure full body is visible
+                                </li>
+                                <li>
+                                    <span class="check-icon"></span>
+                                    Good lighting improves accuracy
+                                </li>
+                                <li>
+                                    <span class="check-icon"></span>
+                                    Perform bowling/batting actions
+                                </li>
+                                <li>
+                                    <span class="check-icon"></span>
+                                    Monitor real-time feedback
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card legend-card glass">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="3" y1="9" x2="21" y2="9"/>
+                                    <line x1="9" y1="21" x2="9" y2="9"/>
+                                </svg>
+                            </div>
+                            <h3>Risk Level Guide</h3>
+                            <div class="legend-items">
+                                <div class="legend-item">
+                                    <div class="legend-indicator low"></div>
+                                    <div class="legend-text">
+                                        <span class="legend-title">LOW</span>
+                                        <span class="legend-desc">Safe biomechanics</span>
+                                    </div>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-indicator medium"></div>
+                                    <div class="legend-text">
+                                        <span class="legend-title">MEDIUM</span>
+                                        <span class="legend-desc">Correction needed</span>
+                                    </div>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-indicator high"></div>
+                                    <div class="legend-text">
+                                        <span class="legend-title">HIGH</span>
+                                        <span class="legend-desc">Stop & correct posture</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer glass">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-text">CricketGuard<span class="brand-ai">AI</span></span>
+                    <p>Powered by MediaPipe & Computer Vision</p>
+                </div>
+                <div class="footer-tech">
+                    <span class="tech-badge">TensorFlow</span>
+                    <span class="tech-badge">MediaPipe</span>
+                    <span class="tech-badge">OpenCV</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
